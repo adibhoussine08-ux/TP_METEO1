@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Météo App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=Raleway:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="app" class="day-mode">
+  <div id="bg-image"></div>
+  <div class="content">
+    <div class="header">
+      <div class="app-title">☁ Météo<span>.</span></div>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle-btn" title="Mode nuit/jour">🌙</button>
+        <button class="icon-btn" id="refresh-btn" title="Actualiser">🔄</button>
+        <button class="icon-btn" id="fav-open-btn">⭐ Favoris</button>
+      </div>
+    </div>
+    <div class="search-wrapper">
+      <input type="text" class="search-bar" id="search-input" placeholder="Chercher une ville..." />
+      <img src="img/search (1).png" class="search-icon" id="search-icon-btn" alt="rechercher" />
+    </div>
+    <div class="quick-cities">
+      <div class="city-chip active" data-city="Casablanca">🇲🇦 Casablanca</div>
+      <div class="city-chip" data-city="Marrakech">🇲🇦 Marrakech</div>
+      <div class="city-chip" data-city="Rabat">🇲🇦 Rabat</div>
+      <div class="city-chip" data-city="Fes">🇲🇦 Fès</div>
+      <div class="city-chip" data-city="Tanger">🇲🇦 Tanger</div>
+      <div class="city-chip" data-city="Agadir">🇲🇦 Agadir</div>
+      <div class="city-chip" data-city="Paris">🇫🇷 Paris</div>
+      <div class="city-chip" data-city="Lyon">🇫🇷 Lyon</div>
+      <div class="city-chip" data-city="Marseille">🇫🇷 Marseille</div>
+      <div class="city-chip" data-city="Nice">🇫🇷 Nice</div>
+      <div class="city-chip" data-city="Bordeaux">🇫🇷 Bordeaux</div>
+    </div>
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      <p>Chargement de la météo...</p>
+    </div>
+    <div class="error-msg" id="error-msg"></div>
+    <div class="weather-data" id="weather-data">
+      <div class="main-card">
+        <div class="datetime">
+          <span class="date" id="date-display"></span>
+          <span class="time" id="time-display"></span>
+        </div>
+        <div class="city-row">
+          <div>
+            <div class="city-name" id="city-display">—</div>
+            <div class="city-country" id="country-display"></div>
+          </div>
+          <button class="fav-btn" id="fav-toggle-btn" title="Ajouter aux favoris">🤍</button>
+        </div>
+        <div class="weather-main">
+          <div>
+            <div class="temp-big" id="temp-display">—<sup>°C</sup></div>
+            <div class="weather-desc" id="desc-display">—</div>
+          </div>
+          <img id="weather-icon" class="weather-icon" src="" alt="météo" />
+        </div>
+        <div class="feels-banner">🌡 Ressenti : <strong id="feels-display">—</strong>°C</div>
+        <div class="weather-stats">
+          <div class="stat-box">
+            <img src="img/humidity (2).png" class="stat-icon" alt="humidity" />
+            <div class="stat-val" id="humidity-display">—</div>
+            <div class="stat-lbl">Humidité</div>
+          </div>
+          <div class="stat-box">
+            <img src="img/wind (1).png" class="stat-icon" alt="wind" />
+            <div class="stat-val" id="wind-display">—</div>
+            <div class="stat-lbl">Vent km/h</div>
+          </div>
+          <div class="stat-box">
+            <span class="stat-icon emoji-icon">👁</span>
+            <div class="stat-val" id="vis-display">—</div>
+            <div class="stat-lbl">Visibilité</div>
+          </div>
+        </div>
+      </div>
+      <div class="extra-info">
+        <div class="info-card"><div class="info-label">🌅 Lever du soleil</div><div class="info-value" id="sunrise-display">—</div></div>
+        <div class="info-card"><div class="info-label">🌇 Coucher du soleil</div><div class="info-value" id="sunset-display">—</div></div>
+        <div class="info-card"><div class="info-label">🔽 Temp. min</div><div class="info-value" id="temp-min-display">—</div></div>
+        <div class="info-card"><div class="info-label">🔼 Temp. max</div><div class="info-value" id="temp-max-display">—</div></div>
+      </div>
+      <div class="section-title">⏱ Prévisions horaires</div>
+      <div class="forecast-scroll" id="hourly-forecast"></div>
+      <div class="section-title">📅 Prévisions 5 jours</div>
+      <div class="daily-list" id="daily-forecast"></div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <button class="nav-btn active" id="nav-home">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      Accueil
+    </button>
+    <button class="nav-btn" id="nav-fav">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      Favoris
+    </button>
+    <button class="nav-btn" id="nav-search">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      Recherche
+    </button>
+  </div>
+</div>
+
+<div class="fav-panel" id="fav-panel">
+  <div class="fav-sheet">
+    <div class="fav-header">
+      <div class="fav-title">⭐ Villes favorites</div>
+      <button class="close-btn" id="fav-close-btn">✕</button>
+    </div>
+    <div class="fav-list" id="fav-list"></div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

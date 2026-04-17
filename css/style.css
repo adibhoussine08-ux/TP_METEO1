@@ -1,0 +1,400 @@
+:root {
+  --card: rgba(255,255,255,0.15);
+  --card-border: rgba(255,255,255,0.25);
+  --text-muted: rgba(255,255,255,0.7);
+  --accent: #FFD700;
+  --danger: #ff6b6b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background: #1a1a2e;
+  overflow-x: hidden;
+}
+
+/* ==============================
+   APP — MODE JOUR
+============================== */
+#app {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.8s ease;
+}
+#app.day-mode {
+  background: linear-gradient(160deg, #56ccf2cc, #2f80edcc);
+}
+#app.night-mode {
+  background: linear-gradient(160deg, #0f0c29ee, #302b63ee, #24243eee);
+}
+
+/* ==============================
+   FOND IMAGE (jour / nuit)
+============================== */
+#bg-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  transition: opacity 0.8s ease, background-image 0.8s ease;
+  z-index: 0;
+}
+#app.day-mode #bg-image {
+  background-image: url('../img/day (1).png');
+  opacity: 0.35;
+}
+#app.night-mode #bg-image {
+  background-image: url('../img/night (1).png');
+  opacity: 0.45;
+}
+
+/* ==============================
+   CONTENU PRINCIPAL
+============================== */
+.content {
+  position: relative;
+  z-index: 1;
+  padding: 20px 18px 100px;
+}
+
+/* ==============================
+   HEADER
+============================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.app-title {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: #fff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.app-title span { color: var(--accent); }
+.header-actions { display: flex; gap: 8px; align-items: center; }
+.icon-btn {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 7px 11px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.icon-btn:hover { background: rgba(255,255,255,0.28); transform: scale(1.05); }
+
+/* ==============================
+   BARRE DE RECHERCHE
+============================== */
+.search-wrapper { position: relative; margin-bottom: 16px; }
+.search-bar {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 13px 48px 13px 18px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  color: #fff;
+  outline: none;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s;
+}
+.search-bar::placeholder { color: rgba(255,255,255,0.5); }
+.search-bar:focus { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.22); }
+.search-icon {
+  position: absolute;
+  right: 14px; top: 50%;
+  transform: translateY(-50%);
+  width: 22px; height: 22px;
+  opacity: 0.8;
+  cursor: pointer;
+  filter: brightness(0) invert(1);
+}
+
+/* ==============================
+   CHIPS VILLES RAPIDES
+============================== */
+.quick-cities {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.city-chip {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 6px 13px;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+  user-select: none;
+}
+.city-chip:hover { background: rgba(255,255,255,0.28); transform: translateY(-2px); }
+.city-chip.active { background: var(--accent); color: #1a1a2e; border-color: var(--accent); }
+
+/* ==============================
+   LOADER
+============================== */
+.loader { display: none; text-align: center; padding: 50px 0; }
+.loader.active { display: block; }
+.spinner {
+  width: 42px; height: 42px;
+  border: 3px solid rgba(255,255,255,0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 14px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader p { color: rgba(255,255,255,0.6); font-weight: 600; font-size: 0.9rem; }
+
+/* ==============================
+   ERREUR
+============================== */
+.error-msg {
+  display: none;
+  background: rgba(255,100,100,0.2);
+  border: 1px solid rgba(255,100,100,0.4);
+  border-radius: 16px;
+  padding: 14px 18px;
+  color: #fff; font-weight: 700; text-align: center;
+  margin-bottom: 16px;
+  animation: fadeUp 0.3s ease;
+}
+.error-msg.active { display: block; }
+
+/* ==============================
+   WEATHER DATA
+============================== */
+.weather-data { display: none; }
+.weather-data.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==============================
+   CARTE PRINCIPALE
+============================== */
+.main-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 20px 18px 16px;
+  backdrop-filter: blur(18px);
+  margin-bottom: 12px;
+  animation: fadeUp 0.5s ease;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+.datetime { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.datetime .date, .datetime .time {
+  font-size: 0.72rem; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px;
+}
+.city-row {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 4px;
+}
+.city-name {
+  font-family: 'Raleway', sans-serif;
+  font-size: 1.6rem; font-weight: 900; color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.city-country {
+  font-size: 0.75rem; color: var(--text-muted);
+  font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px;
+}
+.fav-btn {
+  background: none; border: none;
+  font-size: 1.7rem; cursor: pointer; line-height: 1;
+  transition: transform 0.2s; padding: 2px 0 0 0;
+}
+.fav-btn:hover { transform: scale(1.3); }
+.weather-main {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin: 12px 0 8px;
+}
+.temp-big {
+  font-family: 'Raleway', sans-serif;
+  font-size: 4.8rem; font-weight: 900; color: #fff; line-height: 1;
+  text-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+.temp-big sup { font-size: 2rem; vertical-align: super; font-weight: 400; }
+.weather-icon {
+  width: 84px; height: 84px;
+  filter: drop-shadow(0 4px 14px rgba(0,0,0,0.4));
+}
+.weather-desc {
+  font-size: 1rem; color: var(--text-muted);
+  text-transform: capitalize; font-weight: 600; margin-bottom: 12px;
+}
+.feels-banner {
+  background: linear-gradient(90deg, rgba(255,215,0,0.18), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,215,0,0.35);
+  border-radius: 12px; padding: 8px 14px;
+  font-size: 0.82rem; color: rgba(255,255,255,0.88);
+  margin-bottom: 14px; font-weight: 600;
+}
+.weather-stats {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+}
+.stat-box {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 14px; padding: 10px 8px; text-align: center;
+}
+.stat-icon {
+  width: 24px; height: 24px; display: block; margin: 0 auto 4px;
+  filter: brightness(0) invert(1);
+}
+.emoji-icon {
+  font-size: 18px; line-height: 24px; text-align: center;
+  display: block; margin: 0 auto 4px;
+  filter: none !important;
+}
+.stat-val { font-size: 1rem; font-weight: 800; color: #fff; }
+.stat-lbl {
+  font-size: 0.63rem; color: var(--text-muted);
+  font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+}
+
+/* ==============================
+   INFO CARDS (2x2)
+============================== */
+.extra-info {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-bottom: 16px;
+}
+.info-card {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: 18px; padding: 14px 16px;
+  backdrop-filter: blur(10px); animation: fadeUp 0.5s ease;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+.info-label {
+  font-size: 0.68rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 1px;
+  font-weight: 700; margin-bottom: 5px;
+}
+.info-value { font-size: 1.2rem; font-weight: 800; color: #fff; }
+
+/* ==============================
+   TITRES DE SECTION
+============================== */
+.section-title {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.8rem; font-weight: 900; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px;
+}
+
+/* ==============================
+   CARROUSEL HORAIRE
+============================== */
+.forecast-scroll {
+  display: flex; gap: 10px;
+  overflow-x: auto; padding-bottom: 6px;
+  margin-bottom: 16px; scrollbar-width: none;
+}
+.forecast-scroll::-webkit-scrollbar { display: none; }
+.forecast-card {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: 18px; padding: 12px 10px; min-width: 72px;
+  text-align: center; backdrop-filter: blur(10px);
+  flex-shrink: 0; transition: all 0.2s; animation: fadeUp 0.5s ease;
+}
+.forecast-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.22); }
+.forecast-card.active { background: rgba(255,255,255,0.28); border-color: rgba(255,255,255,0.55); }
+.fc-time { font-size: 0.68rem; color: var(--text-muted); font-weight: 700; margin-bottom: 6px; }
+.fc-icon { width: 32px; height: 32px; display: block; margin: 0 auto 6px; }
+.fc-temp { font-size: 0.92rem; font-weight: 800; color: #fff; }
+
+/* ==============================
+   LISTE 5 JOURS
+============================== */
+.daily-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.daily-row {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: 16px; padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  backdrop-filter: blur(10px); animation: fadeUp 0.4s ease;
+}
+.daily-day { font-size: 0.88rem; font-weight: 700; color: #fff; width: 60px; }
+.daily-icon { width: 28px; height: 28px; }
+.daily-desc { font-size: 0.73rem; color: var(--text-muted); flex: 1; padding: 0 10px; text-transform: capitalize; }
+.daily-temps { font-size: 0.9rem; font-weight: 800; color: #fff; }
+.daily-temps .low { color: var(--text-muted); font-weight: 600; }
+
+/* ==============================
+   PANEL FAVORIS
+============================== */
+.fav-panel {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,0.65); backdrop-filter: blur(8px);
+  display: none; align-items: flex-end; justify-content: center;
+}
+.fav-panel.open { display: flex; }
+.fav-sheet {
+  background: linear-gradient(145deg, #1a1a3e, #2d2b55);
+  border-radius: 28px 28px 0 0;
+  padding: 22px 18px 44px;
+  width: 100%; max-width: 430px;
+  max-height: 78vh; overflow-y: auto;
+  animation: slideUp 0.3s ease;
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.4);
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+.fav-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 20px;
+}
+.fav-title {
+  font-family: 'Raleway', sans-serif;
+  font-size: 1.3rem; font-weight: 900; color: #fff;
+}
+.close-btn {
+  background: rgba(255,255,255,0.12); border: none;
+  border-radius: 10px; padding: 7px 13px;
+  color: #fff; font-size: 1rem; cursor: pointer;
+  font-family: 'Nunito', sans-serif; transition: all 0.2s;
+}
+.close-btn:hover { background: rgba(255,255,255,0.22); }
+.fav-list { display: flex; flex-direction: column; gap: 10px; }
+.fav-item {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px; padding: 14px 16px;
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; transition: all 0.2s;
+}
+.fav-item:hover { background: rgba(255,255,255,0.15); transform: translateX(4px); }
+.fav-city-name { font-weight: 800; color: #fff; font-size: 1rem; }
+.fav-city-country { font-size: 0.72rem; color: rgba(255,255,255,0.45); font-weight: 600; margin-top: 2px; }
+.fav-item-right { display: flex; align-items: center; gap: 10px; }
+.fav-temp { font-size: 1.3rem; font-weight: 900; color: var(--accent); min-width: 50px; text-align: right; }
+.fav-remove {
+  background: rgba(255,100,100,0.2); border: none; border-radius: 8px;
+  padding: 6px 10px; color: var(--danger); cursor: pointer;
+  font-size: 0.82rem; font-weight: 700; font-family: 'Nunito', sans-serif;
+}
